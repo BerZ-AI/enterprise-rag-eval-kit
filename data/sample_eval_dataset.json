@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "sec_encryption",
+    "query": "What encryption standard and key rotation schedule are required for production data at rest?",
+    "reference_answer": "Production data at rest must be encrypted with AES-256 using KMS keys rotated every 90 days.",
+    "expected_doc_ids": ["security_policy"]
+  },
+  {
+    "case_id": "sec_audit_logs",
+    "query": "How long must audit logs be retained?",
+    "reference_answer": "Audit logs must be retained in immutable append-only storage for 365 days.",
+    "expected_doc_ids": ["security_policy"]
+  },
+  {
+    "case_id": "sla_sev1",
+    "query": "What is the Sev-1 incident acknowledgment SLA for the on-call engineer?",
+    "reference_answer": "The on-call engineer must acknowledge Sev-1 alerts within 15 minutes.",
+    "expected_doc_ids": ["sla_runbook"]
+  }
+]
