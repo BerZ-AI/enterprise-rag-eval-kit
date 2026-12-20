@@ -1,6 +1,6 @@
 # Enterprise RAG & Automated LLM Evaluation Kit
 
-A lightweight, production-ready Python toolkit for **Retrieval-Augmented Generation (RAG)** and **automated LLM evaluation**—featuring sentence-aware document chunking, hybrid lexical + semantic retrieval with zero heavy model downloads, a multi-provider LLM adapter (**AWS Bedrock**, **OpenAI-compatible**, and **Local Offline**), and automated scoring for **Faithfulness**, **Relevance**, and **Citation Groundedness**.
+A compact Python kit for RAG and automated LLM evaluation. It chunks documents by sentence, runs hybrid lexical and semantic search with zero heavy model downloads, talks to AWS Bedrock or OpenAI-compatible APIs (plus an offline local mode), and scores faithfulness, relevance, and citation groundedness.
 
 ---
 
@@ -26,10 +26,10 @@ flowchart LR
 
 ---
 
-## Key Features
+## Components
 
 - **Document Ingestion & Chunking**: Loads `.txt`, `.md`, `.json`, and `.jsonl` files or directories and splits them into sentence-aware, overlapping chunks with character offsets and metadata (`src/rag_eval/ingestion.py`).
-- **Lightweight Hybrid Retrieval**: Combines sparse **TF-IDF** lexical matching with dense **LSA (`TruncatedSVD`)** semantic projections and **Reciprocal Rank Fusion (RRF)** using `scikit-learn` and `numpy`—requiring zero external embedding downloads in CI or air-gapped environments, with safe JSON index persistence (`src/rag_eval/retrieval.py`).
+- **Lightweight Hybrid Retrieval**: Combines sparse **TF-IDF** lexical matching with dense **LSA (`TruncatedSVD`)** semantic projections and **Reciprocal Rank Fusion (RRF)** using `scikit-learn` and `numpy` - requiring zero external embedding downloads in CI or air-gapped environments, with safe JSON index persistence (`src/rag_eval/retrieval.py`).
 - **Multi-Provider LLM Adapter** (`src/rag_eval/providers.py`):
   - `local`: Deterministic extractive-grounded generator with inline `[chunk_id]` citations for offline development and CI.
   - `openai`: HTTPX client for OpenAI and OpenAI-compatible endpoints (vLLM, Ollama, LiteLLM).
@@ -39,7 +39,7 @@ flowchart LR
   - **Answer Relevance**: Query-to-answer semantic and stem coverage (plus optional reference-answer comparison).
   - **Context Relevance**: Retrieval quality and expected document recall.
   - **Citation Groundedness**: Validates that every inline `[chunk_id]` exists in the retrieved context and supports the specific claim it is attached to, catching fabricated citations.
-- **CLI & FastAPI Service**: Ready-to-use `rag-eval` CLI (`ingest`, `query`, `eval`, `serve`) and FastAPI REST API (`/health`, `/stats`, `/ingest`, `/query`, `/evaluate`) with Docker support.
+- **CLI & FastAPI Service**: `rag-eval` CLI (`ingest`, `query`, `eval`, `serve`) and FastAPI REST API (`/health`, `/stats`, `/ingest`, `/query`, `/evaluate`) with Docker support.
 
 ---
 
@@ -144,4 +144,4 @@ pytest
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License  -  see [LICENSE](LICENSE).
